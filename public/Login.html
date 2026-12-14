@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+ <meta charset="UTF-8">
+ <title>ログイン画面</title>
+</head>
+<body>
+ <form id="Loginform">
+  <h1>ログイン</h1>
+  <label for="username">ユーザー名：</label>
+  <input type="text" id="username" required><br><br>
+  <label for="password">パスワード：</label>
+  <input type="password" id="password" required><br><br>
+  <button type="submit">ログイン</button>
+  <!--<button type="button" onclick="location.href='Sign-up.html'">新規ユーザー登録</button>-->
+  <p id="message" style="color: red;"></p>
+</form>
+
+<script>
+document.getElementById("Loginform").addEventListener("submit", async function(e){
+ e.preventDefault();
+
+ const username = document.getElementById("username").value;
+ const password = document.getElementById("password").value;
+
+ let result;
+
+ try {
+  const res = await fetch("/api/login", {
+   method: "POST",
+   headers: {"Content-Type":"application/json"},
+   body: JSON.stringify({username,password})
+  });
+
+  result = await res.json();
+ }catch(err) {
+  document.getElementById("message").textContent = "通信エラー";
+  return
+ }
+
+ if(result.error){
+  document.getElementById("message").textContent = result.error;
+  return;
+ }
+
+sessionStorage.setItem("username",result.username);
+sessionStorage.setItem("userId",result.userId);
+sessionStorage.setItem("isAdmin",result.isAdmin ? "true":"false");
+sessionStorage.setItem("consecutiveLoginDays",result.consecutiveLoginDays);
+
+ window.location.href = "/Main.html";
+});
+</script>
+</body>
+</html>

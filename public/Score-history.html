@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+ <meta charset="UTF-8">
+ <title>スコア履歴</title>
+ <link rel="stylesheet" href="style.css">
+ <!-- Chart.js -->
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+ 
+ <!-- スコア履歴JS -->
+ <script type="module" src="js/scores.js"></script>
+
+ <style>
+  h1 {
+    border-left: 6px solid #c9c016;
+    padding-left: 10px;
+  }
+  button { background: #c9c016; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; padding: 6px 12px; cursor: pointer; transition: background-color 0.2s; }
+  button:hover { background: #999000; }
+  .filter-area{
+   margin-bottom: 20px;
+  }
+  .filter-select{
+   padding: 6px 10px;
+   font-size: 1rem;
+  }
+  .tab-buttons{
+   display: flex;
+   gap: 10px;
+   margin: 20px 0;
+  }
+  .tab-buttons button{
+   padding: 10px 14px;
+   font-size: 1rem;
+   cursor: pointer;
+   background-color: #fffde0;
+   border: 2px solid #c9c016;
+   border-radius: 8px;
+   color: black;
+   font-weight: bold;
+  }
+  .tab-buttons button:hover {
+   background-color: #f5f0bd;
+   transition: 0.2s;
+  }
+  .tab-content{
+   display: none;
+  }
+  .tab-content.active{
+   display: block;
+  }
+  .score-list{
+   margin-top: 20px;
+  }
+  .score-item{
+   border-bottom: 1px solid #ddd;
+   padding: 8px 0;
+  }
+ </style>
+</head>
+<body>
+
+ <h1>スコア履歴</h1>
+ <div style="margin-bottom: 10px;">
+  <button onclick="location.href='Main.html'">メイン画面に戻る</button>
+ </div>
+
+ <!-- フィルター -->
+ <div class="tab-buttons">
+  <label><strong>年度で絞り込み：</strong></label>
+  <select id="yearFilter" class="filter-select"></select>
+
+  <label><strong>分野で絞り込み：</strong></label>
+  <select id="topicFilter" class="filter-select">
+   <option value="all">すべて</option>
+   <option value="1">3次元CADの概念</option>
+   <option value="2">3次元CADの機能と実用的モデリング手法</option>
+   <option value="3">3次元CADデータの管理と周辺知識</option>
+   <option value="4">3次元CADデータの活用</option>
+  </select>
+ </div>
+
+ <!-- タブ -->
+ <div class="tab-buttons">
+  <button data-tab="tab1">スコア推移</button>
+  <button data-tab="tab2">合格率</button>
+  <button data-tab="tab3">学習分野別正解数</button>
+  <button data-tab="tab4">難問分析 (TOP 10)</button>
+ </div>
+
+ <!-- タブ内容 -->
+ <div id="tab1" class="tab-content active">
+  <canvas id="lineChart"></canvas>
+ </div>
+ <div id="tab2" class="tab-content">
+  <canvas id="pieChart"></canvas>
+ </div>
+ <div id="tab3" class="tab-content">
+  <canvas id="topicChart"></canvas>
+ </div>
+ <div id="tab4" class="tab-content">
+  <canvas id="hardChart"></canvas>
+ </div>
+
+ <!-- 履歴一覧 -->
+ <h2>履歴一覧</h2>
+ <div id="scoreList" class="score-list"></div>
+
+ <script src="js/main-index.js"></script>
+</body>
+</html>

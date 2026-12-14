@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+ <meta charset="UTF-8">
+ <title>利用履歴一覧（管理者）</title>
+ <style>
+  body { font-family: "Segoe UI", sans-serif; margin: 20px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+  th, td { border: 1px solid #e74c3c; padding: 8px; text-align: center; }
+  th { background-color: #ffd6d1; }
+  h1 { border-left: 6px solid #e74c3c; padding-left: 10px; }
+  button { background: #e74c3c; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; padding: 6px 12px; cursor: pointer; transition: background-color 0.2s; }
+  button:hover { background:#c93d30; }
+ </style>
+</head>
+<body>
+
+<h1> 利用履歴一覧</h1>
+<button onclick="location.href='Admin-score.html'">← 戻る</button>
+
+<table id="loginTable">
+ <thead>
+  <tr>
+   <th>ユーザー名</th>
+   <th>ログイン時刻</th>
+   <th>ログアウト時刻</th>
+   <th>利用時間（分）</th>
+  </tr>
+ </thead>
+ <tbody></tbody>
+</table>
+
+<script>
+ async function loadLoginData() {
+  const tbody = document.querySelector("#loginTable tbody");
+
+  try{
+   const res = await fetch("/api/get-login-times");
+   if(!res.ok){
+    throw new Error("履歴データの取得に失敗しました");
+   }
+   const data = await res.json();
+   tbody.innerHTML = "";
+   data.forEach(log => {
+    const tr = document.createElement("tr");
+    // ユーザー名
+    const usernameCell = document.createElement("td");
+    usernameCell.textContent = log.username ?? "-";
+    // ログイン時刻
+    const loginDate = log.login_time
+     ? new Date(log.login_time)
+     : null;
+    const loginTimeCell = document.createElement("td");
+    loginTimeCell.textContent = log.login_time
+     ? loginDate.toLocaleString("ja-JP")
+     : "-";
+    // ログアウト時刻
+    const logoutDate = log.logout_time
+     ? new Date(log.logout_time)
+     : null;
+    const logoutTimeCell = document.createElement("td");
+    logoutTimeCell.textContent = log.logout_time
+     ? logoutDate.toLocaleString("ja-JP")
+     : "-";
+    // 利用時間（分）
+    const durationCell = document.createElement("td");
+    if (loginDate && logoutDate) {
+     const minutes = Math.floor(
+      (logoutDate.getTime() - loginDate.getTime()) / 60000
+     );
+     durationCell.textContent = minutes >= 0
+      ? minutes
+      : "-";
+    } else {
+     durationCell.textContent = "-";
+    }
+
+    tr.appendChild(usernameCell);
+    tr.appendChild(loginTimeCell);
+    tr.appendChild(logoutTimeCell);
+    tr.appendChild(durationCell);
+
+    tbody.appendChild(tr);
+   });
+
+  } catch (err) {
+   console.error("利用履歴取得エラー:", err);
+   tbody.innerHTML =
+    '<tr><td colspan="4">履歴を取得できませんでした。</td></tr>';
+  }
+ }
+
+ loadLoginData();
+</script>
+
+</body>
+</html>

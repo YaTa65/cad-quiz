@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+ <meta charset="UTF-8">
+ <title>過去問集</title>
+ <link rel="stylesheet" href="style.css">
+
+ 
+ <style>
+  body {
+   font-family: "Segoe UI", sans-serif;
+   margin: 20px;
+   background: white;
+   color: black;
+  }
+  h1 {
+   border-left: 6px solid #34d2eb;
+   padding-left: 10px;
+  }
+  button { background: #34d2eb; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; padding: 6px 12px; cursor: pointer; transition: background-color 0.2s; }
+  button:hover { background: #117f96; }
+  .user-info {
+   display: flex;
+   align-items: center;
+   gap: 20px;
+  }
+  .user-info p {
+   margin: 0;
+  }
+  .year-grid {
+   display: grid;
+   grid-template-columns: repeat(5, 1fr);
+   gap: 10px;
+   margin-top: 10px;
+  }
+  .year-box {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   padding: 15px 8px;
+   background-color: #e8faff;
+   border: 2px solid #34d2eb;
+   border-radius: 12px;
+   color: #000;
+   font-weight: bold;
+   cursor: pointer;
+  }
+  .year-box:hover {
+   background-color: #d8f5fa;
+   transition: 0.2s;
+  }
+
+  .year-box input {
+   accent-color: #34d2eb;
+   width: 17px;
+   height: 17px;
+   cursor: pointer;
+  }
+  #startYearRandom {
+   margin-top: 20px;
+   padding: 13px 24px;
+   background: #159bb5;
+   color: white;
+   border: none;
+   border-radius: 6px;
+   font-size: 16px;
+   font-weight: bold;
+   cursor: pointer;
+  }
+  #startYearRandom:hover {
+   background: #117f96;
+  }
+  @media (max-width: 700px) {
+
+  }
+ </style>
+</head>
+<body>
+ <h1>過去問集</h1>
+ <div class="user-info">
+  <p>ログイン中:<span id="usernameDisplay"></span></p>
+  <p>日数記録:<span id="dayCountDisplay"></span></p>
+ </div>
+ <br>
+ <button onclick="location.href='Main.html'">メイン画面に戻る</button>
+
+ <hr>
+ <h2>年度別で問題を選択</h2>
+
+ <!-- 年度別選択 -->
+ <div class="year-grid">
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="201601"> 2016年度(前期)</label>
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="201701"> 2017年度(前期)</label>
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="201801"> 2018年度(前期)</label>
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="201901"> 2019年度(前期)</label>
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="202001"> 2020年度(前期)</label>
+
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="201602"> 2016年度(後期)</label>
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="201702"> 2017年度(後期)</label>
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="201802"> 2018年度(後期)</label>
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="201902"> 2019年度(後期)</label>
+
+  <label class="year-box"><input type="checkbox" class="year-check" value="202002"> 2020年度(後期)</label>
+
+ </div>
+
+ <button id="startYearRandom" style="margin-top: 15px;">選んだ年度からランダムで出題する</button>
+
+ <script src="js/main-index.js"></script>
+</body>
+</html>

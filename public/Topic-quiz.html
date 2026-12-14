@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+ <meta charset="UTF-8">
+ <title>分野別問題集</title>
+ <link rel="stylesheet" href="style.css">
+
+ <style>
+  body {
+   font-family: "Segoe UI", sans-serif;
+   margin: 20px;
+   background: white;
+   color: black;
+  }
+  h1 {
+   border-left: 6px solid #ab34ed;
+   padding-left: 10px;
+  }
+  button { background: #ab34ed; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; padding: 6px 12px; cursor: pointer; transition: background-color 0.2s; }
+  button:hover { background: #7619a5; }
+  .user-info {
+   display: flex;
+   align-items: center;
+   gap: 20px;
+  }
+  .user-info p {
+   margin: 0;
+  }
+  .topic-grid {
+   display: grid;
+   grid-template-columns: repeat 1fr;
+   gap: 15px;
+   margin-top: 15px;
+   max-width: 600px;
+  }
+  .topic-box {
+   display: flex;
+   align-items: center;
+   justify-content: fiex-start;
+   gap: 12px;
+   padding: 30px 20px;
+   background-color: #f8e8ff;
+   border: 2px solid #ab34ed;
+   border-radius: 12px;
+   color: #000;
+   font-size: 18px;
+   font-weight: bold;
+   cursor: pointer;
+  }
+  .topic-box:hover {
+   background-color: #f0d4fa;
+   transition: 0.2s;
+  }
+
+  .topic-box input {
+   accent-color: #ab34ed;
+   width: 17px;
+   height: 17px;
+   cursor: pointer;
+  }
+  #startTopicRandom {
+   margin-top: 20px;
+   padding: 13px 24px;
+   background: #8e20c4;
+   color: white;
+   border: none;
+   border-radius: 6px;
+   font-size: 16px;
+   font-weight: bold;
+   cursor: pointer;
+  }
+  #startTopicRandom:hover {
+   background: #7619a5;
+  }
+  @media (max-width: 700px) {
+
+  }
+ </style>
+</head>
+<body>
+ <h1>分野別問題集</h1>
+ <div class="user-info">
+  <p>ログイン中:<span id="usernameDisplay"></span></p>
+  <p>日数記録:<span id="dayCountDisplay"></span></p>
+ </div>
+ <br>
+ <button onclick="location.href='Main.html'">メイン画面に戻る</button>
+
+ <hr>
+ <h2>分野別で問題を選択</h2>
+
+ <!-- 分野別選択 -->
+ <div class="topic-grid">
+
+  <label class="topic-box"><input type="checkbox" class="topic-check" value="1"> 1. 3次元CADの概念</label>
+
+  <label class="topic-box"><input type="checkbox" class="topic-check" value="2"> 2. 3次元CADの機能と実用的モデリング手法</label>
+
+  <label class="topic-box"><input type="checkbox" class="topic-check" value="3"> 3. 3次元CADデータの管理と周辺知識</label>
+
+  <label class="topic-box"><input type="checkbox" class="topic-check" value="4"> 4. 3次元CADデータの活用</label>
+
+ </div>
+
+ <button id="startTopicRandom" style="margin-top: 15px;">選んだ分野からランダムで出題する</button>
+
+ <script src="js/main-index.js"></script>
+</body>
+</html>

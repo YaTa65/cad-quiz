@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+ <meta charset="UTF-8">
+ <title>新規ユーザー登録</title>
+</head>
+<body>
+ <form id="Registerform">
+  <h1>新規ユーザー登録</h1>
+  <label for="username">ユーザー名：</label>
+  <input type="text" id="username" required><br><br>
+  <label for="password">パスワード：</label>
+  <input type="password" id="password" required><br><br>
+  <button type="button" onclick="location.href='Login.html'">ログイン画面へ戻る</button>
+  <button type="submit">登録</button>
+ </form>
+
+ <p id="message" style="color:red;"></p>
+
+<script>
+ document.getElementById("Registerform").addEventListener("submit", async function(e){
+  e.preventDefault();
+  console.log("登録ボタンが押され、処理が開始されました");
+
+  const username = document.getElementById("username").value;
+  const password = document.getElementById("password").value;
+
+  // 必ず/api/register を呼び出す
+  const res = await fetch("/api/register",{
+   method: "POST",
+   headers: {"Content-Type":"application/json"},
+   body: JSON.stringify({username,password})
+  });
+
+  const result = await res.json();
+  const msg = document.getElementById("message");
+
+  if(result.error){
+   msg.style.color = "red";
+   msg.textContent = result.error;
+  }else{
+   msg.style.color = "green";
+   msg.textContent = result.message;
+  }
+ });
+</script>
+</body>
+</html>

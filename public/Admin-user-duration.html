@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>総利用時間ランキング（管理者）</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; margin: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+    th, td { border: 1px solid #e74c3c; padding: 8px; text-align: center; }
+    th { background-color: #ffd6d1; }
+    h1 { border-left: 6px solid #e74c3c; padding-left: 10px; }
+    button { background: #e74c3c; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; padding: 6px 12px; cursor: pointer; transition: background-color 0.2s; }
+    button:hover { background: #c93d30; }
+  </style>
+</head>
+<body>
+
+<h1> ユーザー別 総利用時間</h1>
+<button onclick="location.href='Admin-score.html'">← 戻る</button>
+
+<table id="durationTable">
+  <thead>
+    <tr>
+      <th>順位</th>
+      <th>ユーザー名</th>
+      <th>総利用時間（分）</th>
+      <th>総利用時間（時間換算）</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+
+<script>
+  async function loadDurations() {
+    const res = await fetch("/api/get-login-times");
+    if(!res.ok){
+     throw new Error("ログイン履歴の取得に失敗しました");
+    }
+
+    const logs = await res.json();
+
+    // 合計時間をユーザーごとに集計
+    const totals = {};
+    logs.forEach(row => {
+      if (!row.username || !row.login_time || !row.logout_time) return;
+      const start = new Date(row.login_time).getTime();
+      const end = new Date(row.logout_time).getTime();
+      // 日時が正しく取得できない場合は除外
+      if (!Number.isFinite(start) || !Number.isFinite(end)) {
+       console.warn("日時データが不正です:", row);
+       return;
+      }
+
+      const minutes = Math.floor((end - start) / 60000);
+
+      if (minutes <= 0) return;
+
+
+      if (!totals[row.username]){
+       totals[row.username] = 0;
+      }
+      totals[row.username] += minutes;
+    });
+
+    // 配列にし、降順にソート
+    const sorted = Object.entries(totals)
+      .map(([username, minutes]) => ({
+        username,
+        minutes,
+        hours: (minutes / 60).toFixed(1)
+      }))
+      .sort((a, b) => b.minutes - a.minutes);
+
+    const tbody = document.querySelector("#durationTable tbody");
+    tbody.innerHTML = "";
+
+    sorted.forEach((u, i) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${i + 1}</td>
+        <td>${u.username}</td>
+        <td>${u.minutes}</td>
+        <td>${u.hours}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  loadDurations().catch(err => {
+   console.error("利用時間ランキングエラー:", err);
+  });
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+ <meta charset="UTF-8">
+ <title>メイン画面</title>
+ <link rel="stylesheet" href="style.css">
+ <script type="module" src="js/main-index.js"></script>
+
+ <style>
+  .user-info{
+   display: flex;
+   align-items: center;
+   gap: 20px;
+  }
+
+  .user-info p{
+   margin: 0;
+  }
+  .command{
+   display: grid;
+   grid-template-columns: repeat(6,1fr);
+   gap: 30px;
+   margin: 20px;
+  }
+  .command button{
+   grid-column: span 2;
+   min-height: 130px;
+   padding: 15px;
+   font-size: 20px;
+   font-weight: bold;
+   color: white;
+   border: 2px solid #222;
+   border-radius: 12px;
+   cursor: pointer;
+   box-sizing: border-box;
+  }
+  .command.non-admin button:nth-child(4) {
+   grid-column: 2 / span 2;
+  }
+  .command.non-admin button:nth-child(5) {
+   grid-column: 4 / span 2;
+  }
+  /*色変更*/
+  .command button:nth-child(1){
+   background-color: #34d2eb;
+  }
+  .command button:nth-child(2){
+   background-color: #ab34eb;
+  }
+  .command button:nth-child(3){
+   background-color: #4ecf53;
+  }
+  .command button:nth-child(4){
+   background-color: #e39000;
+  }
+  .command button:nth-child(5){
+   background-color: #c9c016;
+  }
+  .command button:nth-child(6){
+   background-color: #e74c3c;
+  }
+  /*カーソルを重ねたとき*/
+  .command button:hover{
+   filter: brightness(0.9);
+   transition: 0.2s;
+  }
+  /*クリックしたとき*/
+  .command button:active {
+   filter: brightness(1.1);
+  }
+
+ </style>
+</head>
+<body>
+ <h1>メイン画面</h1>
+ <div class="user-info">
+  <button id="logoutButton">ログアウト</button>
+  <p>ログイン中:<span id="usernameDisplay"></span></p>
+  <p>日数記録:<span id="dayCountDisplay"></span></p>
+ </div>
+ <br>
+
+ <hr>
+ <h2>項目</h2>
+
+ <!-- メイン画面項目選択 -->
+ <div class="command">
+
+
+  <button type="button" onclick="location.href='Past-quiz.html'">過去問集</button>
+
+  <button type="button" onclick="location.href='Topic-quiz.html'">分野別問題集</button>
+
+  <button type="button" onclick="location.href='Rework-quiz.html'">間違えた問題をやり直す</button>
+
+  <button type="button" onclick="location.href='Check-quiz.html'">チェックした問題を解き直す</button>
+
+  <button type="button" onclick="location.href='Score-history.html'">スコア履歴</button>
+
+  <button type="button" id="adminPageButton" style="display:none;" onclick="location.href='Admin-score.html'">管理者ページ</button>
+
+ </div>
+ <script>
+  if(!sessionStorage.getItem("username")){
+   location.href = "Login.html";
+  }
+  const command = document.querySelector(".command");
+  // 管理者だけ管理者ページのボタンを表示
+  if(sessionStorage.getItem("isAdmin") === "true"){
+   document.getElementById("adminPageButton").style.display = "block";
+  } else {
+  command.classList.add("non-admin");
+  }
+ </script>
+</body>
+</html>
